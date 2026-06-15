@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STRYDE — Premium Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#E8002D;
+  --red-deep:#B0001F;
+  --red-light:#FF1744;
+  --red-glow:rgba(232,0,45,0.18);
+  --red-glow2:rgba(232,0,45,0.08);
+  --bg:#080808;
+  --bg2:#0f0f0f;
+  --bg3:#161616;
+  --surface:#1a1a1a;
+  --surface2:#222;
+  --border:#2a2a2a;
+  --border2:#333;
+  --text:#f0f0f0;
+  --text2:#aaa;
+  --text3:#666;
+  --white:#fff;
+  --radius:12px;
+  --radius2:8px;
+  --shadow:0 4px 30px rgba(0,0,0,0.6);
+  --shadow-red:0 4px 30px rgba(232,0,45,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:10px}
+
+/* ── UTILITY ── */
+.hidden{display:none!important}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.items-center{align-items:center}
+.justify-center{justify-content:center}
+.justify-between{justify-content:space-between}
+.gap-1{gap:8px}
+.gap-2{gap:16px}
+.gap-3{gap:24px}
+.w-full{width:100%}
+.text-red{color:var(--red)}
+.text-sm{font-size:13px}
+.font-bold{font-weight:700}
+.pointer{cursor:pointer}
+.rel{position:relative}
+.abs{position:absolute}
+.fade-in{animation:fadeIn .4s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 10px rgba(232,0,45,0.3)}50%{box-shadow:0 0 30px rgba(232,0,45,0.7)}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',cursive;font-size:28px;letter-spacing:3px;color:var(--white);cursor:pointer;transition:.2s}
+.nav-logo span{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-btn{background:none;border:none;color:var(--text2);cursor:pointer;padding:8px;border-radius:8px;display:flex;align-items:center;gap:6px;font-size:13px;font-family:'Inter',sans-serif;transition:.2s;position:relative}
+.nav-btn:hover{color:var(--white);background:var(--surface)}
+.nav-badge{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.nav-search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;flex:1;max-width:280px}
+.nav-search input{background:none;border:none;outline:none;color:var(--text);font-size:13px;font-family:'Inter',sans-serif;width:100%}
+.nav-search input::placeholder{color:var(--text3)}
+.nav-search svg{color:var(--text3);flex-shrink:0}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:80px 24px 40px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%, rgba(232,0,45,0.12) 0%, transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 70%)}
+.hero-content{max-width:700px;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,0,45,0.12);border:1px solid rgba(232,0,45,0.3);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;animation:floatUp .6s ease}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(72px,12vw,140px);line-height:.9;color:var(--white);letter-spacing:2px;animation:floatUp .7s .1s ease both}
+.hero-title span{color:var(--red)}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.7;margin:24px 0 36px;animation:floatUp .8s .2s ease both;font-weight:300}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:floatUp .9s .3s ease both}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:14px 32px;border-radius:100px;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:.25s;font-family:'Inter',sans-serif}
+.btn-primary:hover{background:var(--red-light);transform:translateY(-2px);box-shadow:var(--shadow-red)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2);padding:14px 32px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;transition:.25s;font-family:'Inter',sans-serif}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:60px;animation:floatUp 1s .4s ease both}
+.hero-stat strong{display:block;font-family:'Bebas Neue',cursive;font-size:36px;color:var(--white)}
+.hero-stat span{font-size:12px;color:var(--text3);letter-spacing:1px;text-transform:uppercase}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;background:var(--bg2)}
+.marquee-inner{display:flex;gap:60px;width:max-content;animation:marquee 25s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text3);white-space:nowrap}
+.marquee-dot{width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0}
+
+/* ── SECTION ── */
+.section{padding:80px 24px;max-width:1400px;margin:0 auto}
+.section-header{margin-bottom:48px}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.section-title{font-family:'Bebas Neue',cursive;font-size:clamp(36px,5vw,56px);color:var(--white);letter-spacing:1px}
+.section-sub{color:var(--text2);margin-top:8px;font-size:14px}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:8px 18px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif;letter-spacing:.5px}
+.filter-btn:hover,.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ── PRODUCT GRID ── */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.3s;position:relative;animation:fadeIn .4s ease}
+.product-card:hover{border-color:rgba(232,0,45,0.4);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.5)}
+.product-img{width:100%;height:220px;object-fit:cover;display:block;background:var(--bg3);transition:.4s}
+.product-card:hover .product-img{transform:scale(1.04)}
+.product-img-wrap{overflow:hidden;position:relative}
+.product-badge-wrap{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.badge{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.badge-new{background:var(--red);color:#fff}
+.badge-sale{background:#ff6b00;color:#fff}
+.badge-out{background:#333;color:#888}
+.badge-low{background:#854d0e;color:#fbbf24}
+.product-info{padding:16px}
+.product-brand{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.product-name{font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px;line-height:1.3}
+.product-cat{font-size:11px;color:var(--text3)}
+.product-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.product-price{font-size:18px;font-weight:800;color:var(--red)}
+.product-price-old{font-size:12px;color:var(--text3);text-decoration:line-through;margin-left:6px;font-weight:400}
+.add-to-cart-btn{background:var(--red);border:none;color:#fff;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.add-to-cart-btn:hover{background:var(--red-light);transform:scale(1.05)}
+.add-to-cart-btn:disabled{background:var(--surface2);color:var(--text3);cursor:not-allowed;transform:none}
+.product-stock{font-size:10px;color:var(--text3);margin-top:6px}
+.product-stock.low{color:#fbbf24}
+.product-stock.out{color:#ef4444}
+
+/* ── SKELETON ── */
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:4px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);animation:fadeIn .2s ease}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:800px;max-height:90vh;overflow-y:auto;position:relative;animation:slideDown .3s ease}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--surface);border:none;color:var(--text2);cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:10}
+.modal-close:hover{background:var(--red);color:#fff}
+.modal-img{width:100%;height:340px;object-fit:cover;border-radius:12px 12px 0 0}
+.modal-body{padding:28px}
+.modal-brand{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+.modal-title{font-family:'Bebas Neue',cursive;font-size:36px;color:var(--white);letter-spacing:1px;margin:6px 0}
+.modal-price{font-size:28px;font-weight:800;color:var(--red);margin:12px 0}
+.modal-desc{color:var(--text2);line-height:1.7;font-size:14px;margin-bottom:20px}
+.modal-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.modal-meta-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px}
+.modal-meta-item label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:4px}
+.modal-meta-item span{font-size:14px;font-weight:600;color:var(--text)}
+.size-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.size-btn{background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.size-btn:hover{border-color:var(--red);color:var(--red)}
+.size-btn.selected{background:var(--red);border-color:var(--red);color:#fff}
+.qty-ctrl{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.qty-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:8px;font-size:18px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:var(--red);border-color:var(--red)}
+.qty-val{font-size:18px;font-weight:700;min-width:30px;text-align:center}
+
+/* ── CART DRAWER ── */
+.cart-drawer{position:fixed;right:-100%;top:0;bottom:0;width:100%;max-width:420px;background:var(--bg2);border-left:1px solid var(--border2);z-index:1500;transition:.35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-size:18px;font-weight:800}
+.cart-close{background:none;border:none;color:var(--text2);cursor:pointer;padding:6px;border-radius:6px}
+.cart-close:hover{color:var(--white)}
+.cart-items{flex:1;overflow-y:auto;padding:16px}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:var(--bg3);flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:700;line-height:1.3}
+.cart-item-size{font-size:11px;color:var(--text3);margin:2px 0}
+.cart-item-price{font-size:14px;font-weight:800;color:var(--red)}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ci-qty-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);width:26px;height:26px;border-radius:4px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.ci-qty-btn:hover{background:var(--red);border-color:var(--red)}
+.ci-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:11px;margin-left:auto;transition:.15s}
+.ci-remove:hover{color:#ef4444}
+.cart-footer{padding:20px 24px;border-top:1px solid var(--border)}
+.cart-subtotal{display:flex;justify-content:space-between;margin-bottom:16px;font-size:15px}
+.cart-subtotal strong{font-weight:800;color:var(--red);font-size:20px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.cart-empty svg{margin-bottom:12px;opacity:.3}
+.cart-empty p{font-size:14px}
+
+/* ── CHECKOUT MODAL ── */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:.5px}
+.form-control{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:.2s}
+.form-control:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-glow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23aaa' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea.form-control{resize:vertical;min-height:80px}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);animation:slideDown .3s ease;pointer-events:auto;max-width:320px}
+.toast.success{border-left:3px solid #22c55e;color:var(--white)}
+.toast.error{border-left:3px solid #ef4444;color:var(--white)}
+.toast.info{border-left:3px solid var(--red);color:var(--white)}
+.toast.fade-out{animation:fadeIn .3s ease reverse;opacity:0}
+
+/* ── ADMIN PANEL ── */
+.admin-wrap{min-height:100vh;background:var(--bg)}
+.admin-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.admin-header h1{font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:2px;color:var(--white)}
+.admin-header h1 span{color:var(--red)}
+.admin-body{display:flex;min-height:calc(100vh - 60px)}
+.admin-sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;flex-shrink:0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:11px 20px;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:.15s;border-left:3px solid transparent}
+.sidebar-item:hover{color:var(--white);background:var(--surface)}
+.sidebar-item.active{color:var(--red);background:var(--red-glow2);border-left-color:var(--red)}
+.sidebar-badge{background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;margin-left:auto}
+.admin-main{flex:1;padding:28px;overflow-x:hidden}
+.admin-section{display:none}
+.admin-section.active{display:block;animation:fadeIn .3s ease}
+.admin-section-title{font-family:'Bebas Neue',cursive;font-size:28px;color:var(--white);letter-spacing:1px;margin-bottom:24px}
+.admin-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:32px}
+.admin-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:.2s}
+.admin-card:hover{border-color:var(--red)}
+.admin-card-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.admin-card-val{font-family:'Bebas Neue',cursive;font-size:36px;color:var(--white)}
+.admin-card-val span{font-size:14px;color:var(--text2);font-family:'Inter',sans-serif;font-weight:400}
+.admin-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{background:var(--bg3);padding:12px 16px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap}
+.admin-table td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:rgba(255,255,255,.02)}
+.admin-table img{width:48px;height:48px;object-fit:cover;border-radius:6px;background:var(--bg3)}
+.tbl-actions{display:flex;gap:6px;flex-wrap:nowrap}
+.tbl-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:.15s;font-family:'Inter',sans-serif;white-space:nowrap}
+.tbl-btn:hover{background:var(--surface2);color:var(--white)}
+.tbl-btn.danger:hover{background:#ef4444;border-color:#ef4444;color:#fff}
+.tbl-btn.success{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3);color:#22c55e}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700}
+.status-pending{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.3)}
+.status-shipping{background:rgba(59,130,246,.1);color:#60a5fa;border:1px solid rgba(59,130,246,.3)}
+.status-delivered{background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.3)}
+.status-cancelled{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
+.status-confirmed{background:rgba(168,85,247,.1);color:#c084fc;border:1px solid rgba(168,85,247,.3)}
+.admin-top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.btn-sm{padding:9px 18px;font-size:13px}
+.order-filter-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.order-tab{padding:7px 16px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2);transition:.2s;font-family:'Inter',sans-serif}
+.order-tab.active,.order-tab:hover{background:var(--red);border-color:var(--red);color:#fff}
+.order-detail-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:8px;font-size:13px;color:var(--text2);line-height:1.8}
+.order-detail-box strong{color:var(--white)}
+
+/* ── LOGIN ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:24px}
+.login-card{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:40px;width:100%;max-width:380px;animation:slideDown .4s ease}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo h1{font-family:'Bebas Neue',cursive;font-size:40px;letter-spacing:3px}
+.login-logo h1 span{color:var(--red)}
+.login-logo p{font-size:12px;color:var(--text3);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+.login-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none}
+
+/* ── ADMIN ITEM FORM ── */
+.item-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item-form-full{grid-column:1/-1}
+.img-preview{width:100%;height:160px;object-fit:cover;border-radius:8px;background:var(--bg3);border:1px solid var(--border);margin-bottom:8px;display:block}
+
+/* ── MOBILE NAV MENU ── */
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--bg2);z-index:1999;flex-direction:column;padding:80px 24px 24px;animation:slideDown .3s ease}
+.mobile-menu.open{display:flex}
+.mobile-menu-close{position:absolute;top:16px;right:16px;background:var(--surface);border:none;color:var(--text);cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mobile-search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:24px}
+.mobile-search input{background:none;border:none;outline:none;color:var(--text);font-size:15px;font-family:'Inter',sans-serif;width:100%}
+.mobile-menu-item{padding:16px 0;border-bottom:1px solid var(--border);font-size:18px;font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.mobile-menu-item:hover{color:var(--red)}
+.hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:8px}
+
+/* ── ADMIN MOBILE ── */
+.admin-sidebar-toggle{display:none;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;align-items:center;gap:8px}
+.admin-sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:199}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-state svg{margin-bottom:16px;opacity:.3}
+.empty-state h3{font-size:18px;font-weight:700;color:var(--text2);margin-bottom:8px}
+.empty-state p{font-size:13px}
+.search-bar-wrap{position:relative}
+.search-bar-wrap input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:10px 14px 10px 38px;border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:.2s}
+.search-bar-wrap input:focus{border-color:var(--red)}
+.search-bar-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3)}
+.color-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid rgba(255,255,255,.2)}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite}
+.loading-wrap{display:flex;align-items:center;justify-content:center;padding:60px;gap:12px;color:var(--text3);font-size:13px}
+.order-expand-btn{background:none;border:none;color:var(--red);cursor:pointer;font-size:12px;font-weight:600;padding:4px 0;font-family:'Inter',sans-serif}
+.img-upload-area{border:2px dashed var(--border2);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:.2s;margin-bottom:4px}
+.img-upload-area:hover{border-color:var(--red);background:var(--red-glow2)}
+.img-upload-area p{font-size:12px;color:var(--text3);margin-top:8px}
+input[type=file]{display:none}
+@media(max-width:900px){
+  .admin-sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:200;transition:.3s;height:100vh;top:60px}
+  .admin-sidebar.open{left:0}
+  .admin-sidebar-overlay.open{display:block}
+  .admin-sidebar-toggle{display:flex}
+  .admin-main{padding:20px 16px}
+  .item-form-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .modal-meta{grid-template-columns:1fr}
+  .admin-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 16px}
+  .nav-search{display:none}
+  .hamburger{display:flex}
+  .hero-stats{gap:20px}
+  .hero-stat strong{font-size:28px}
+  .section{padding:60px 16px}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .product-img{height:170px}
+  .modal{border-radius:16px 16px 0 0;max-height:95vh}
+  .modal-overlay{align-items:flex-end;padding:0}
+  .cart-drawer{max-width:100%}
+  .tbl-actions{flex-wrap:nowrap}
+  .admin-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+  .admin-cards{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr 1fr}
+  .product-img{height:150px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobileMenu()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="mobile-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search shoes..." id="mobileSearchInput" oninput="handleSearch(this.value)"/>
+  </div>
+  <div class="mobile-menu-item" onclick="scrollToShop();closeMobileMenu()">Shop All <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+  <div class="mobile-menu-item" onclick="filterByCategory('Sneakers');closeMobileMenu()">Sneakers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+  <div class="mobile-menu-item" onclick="filterByCategory('Running');closeMobileMenu()">Running <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+  <div class="mobile-menu-item" onclick="filterByCategory('Formal');closeMobileMenu()">Formal <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+  <div class="mobile-menu-item" onclick="showAdminLogin();closeMobileMenu()">Admin <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+</div>
+
+<!-- ════════════════════ STOREFRONT ════════════════════ -->
+<div id="storefront">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showStorefront()">STRYDE<span>.</span></div>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search for shoes…" id="navSearchInput" oninput="handleSearch(this.value)"/>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="openCart()" title="Cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span id="cartBadge" class="nav-badge hidden">0</span>
+    </button>
+    <button class="nav-btn" onclick="showAdminLogin()" title="Admin">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="hamburger" onclick="openMobileMenu()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--red)"><circle cx="12" cy="12" r="10"/></svg>
+      New Collection 2025
+    </div>
+    <h1 class="hero-title">MOVE<br/><span>DIFFERENT.</span></h1>
+    <p class="hero-sub">Premium footwear engineered for those who refuse to stand still. Discover exclusive drops, iconic silhouettes, and the next big thing in street culture.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToShop()">Shop Now</button>
+      <button class="btn-ghost" onclick="filterByCategory('New')">New Arrivals</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong id="statCount">30+</strong><span>Styles</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Authentic</span></div>
+      <div class="hero-stat"><strong>24h</strong><span>Delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner" id="marqueeInner">
+    <span class="marquee-item"><span class="marquee-dot"></span>NIKE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ADIDAS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>JORDAN</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NEW BALANCE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PUMA</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CONVERSE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>VANS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ASICS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>REEBOK</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>UNDER ARMOUR</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NIKE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ADIDAS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>JORDAN</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>NEW BALANCE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PUMA</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CONVERSE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>VANS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ASICS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>REEBOK</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>UNDER ARMOUR</span>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<div class="section" id="shopSection">
+  <div class="section-header flex justify-between items-center" style="flex-wrap:wrap;gap:16px">
+    <div>
+      <div class="section-eyebrow">Our Collection</div>
+      <h2 class="section-title">ALL STYLES</h2>
+    </div>
+    <div class="search-bar-wrap" style="width:240px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Filter products…" id="shopSearchInput" oninput="handleSearch(this.value)"/>
+    </div>
+  </div>
+  <div class="filters" id="filterBtns">
+    <button class="filter-btn active" onclick="filterProducts('All',this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('Sneakers',this)">Sneakers</button>
+    <button class="filter-btn" onclick="filterProducts('Running',this)">Running</button>
+    <button class="filter-btn" onclick="filterProducts('Formal',this)">Formal</button>
+    <button class="filter-btn" onclick="filterProducts('Casual',this)">Casual</button>
+    <button class="filter-btn" onclick="filterProducts('Basketball',this)">Basketball</button>
+    <button class="filter-btn" onclick="filterProducts('Boots',this)">Boots</button>
+    <button class="filter-btn" onclick="filterProducts('Limited',this)">Limited Edition</button>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <div class="loading-wrap" style="grid-column:1/-1"><div class="spinner"></div> Loading products…</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:var(--bg2);border-top:1px solid var(--border);padding:40px 24px;text-align:center;color:var(--text3);font-size:13px">
+  <div style="font-family:'Bebas Neue',cursive;font-size:32px;color:var(--white);letter-spacing:3px;margin-bottom:8px">STRYDE<span style="color:var(--red)">.</span></div>
+  <p>Premium footwear for every lifestyle</p>
+  <p style="margin-top:16px;font-size:11px;color:var(--text3)">© 2025 STRYDE. All rights reserved.</p>
+</div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Total</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button class="btn-primary w-full" onclick="showCheckout()" style="border-radius:10px">Place Order →</button>
+  </div>
+</div>
+<div class="admin-sidebar-overlay" id="cartOverlay" onclick="closeCart()" style="z-index:1400"></div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay hidden" id="productModal" onclick="closeProductModal(event)">
+  <div class="modal" id="productModalContent">
+    <button class="modal-close" onclick="closeProductModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <img class="modal-img" id="modalImg" src="" alt=""/>
+    <div class="modal-body">
+      <div class="modal-brand" id="modalBrand"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.5px">SELECT SIZE</div>
+      <div class="size-grid" id="modalSizes"></div>
+      <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.5px">QUANTITY</div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-val" id="modalQty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-primary w-full" id="modalAddBtn" onclick="addCurrentToCart()" style="border-radius:10px;font-size:15px;padding:16px">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay hidden" id="checkoutModal" onclick="closeCheckout(event)">
+  <div class="modal" onclick="e=>e.stopPropagation()" style="max-width:560px">
+    <button class="modal-close" onclick="closeCheckout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-body" style="padding-top:40px">
+      <div class="modal-brand">Checkout</div>
+      <h2 class="modal-title" style="font-size:28px;margin-bottom:24px">Your Details</h2>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input class="form-control" id="ckFirstName" placeholder="Ahmed"/></div>
+        <div class="form-group"><label>Last Name *</label><input class="form-control" id="ckLastName" placeholder="Mohamed"/></div>
+      </div>
+      <div class="form-group"><label>Phone Number *</label><input class="form-control" id="ckPhone" placeholder="+20 100 000 0000"/></div>
+      <div class="form-group"><label>Email Address</label><input class="form-control" id="ckEmail" placeholder="ahmed@example.com" type="email"/></div>
+      <div class="form-group"><label>Delivery Address *</label><input class="form-control" id="ckAddress" placeholder="Street address, building, apartment…"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>City *</label><input class="form-control" id="ckCity" placeholder="Cairo"/></div>
+        <div class="form-group"><label>Governorate</label><input class="form-control" id="ckGov" placeholder="Cairo"/></div>
+      </div>
+      <div class="form-group"><label>Order Notes</label><textarea class="form-control" id="ckNotes" placeholder="Any special requests or instructions…"></textarea></div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--text3);margin-bottom:10px">ORDER SUMMARY</div>
+        <div id="ckSummary"></div>
+        <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-weight:800">
+          <span>Total</span><span style="color:var(--red)" id="ckTotal"></span>
+        </div>
+      </div>
+      <button class="btn-primary w-full" onclick="submitOrder()" style="border-radius:10px;font-size:15px;padding:16px" id="placeOrderBtn">Confirm Order</button>
+      <p style="font-size:12px;color:var(--text3);text-align:center;margin-top:12px">An agent will call you to confirm your order before processing.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ ADMIN LOGIN ════════════════════ -->
+<div id="adminLoginPage" class="hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <h1>STRYDE<span>.</span></h1>
+        <p>Admin Dashboard</p>
+      </div>
+      <div class="login-err" id="loginErr">Incorrect username or password.</div>
+      <div class="form-group">
+        <label>Username</label>
+        <input class="form-control" id="loginUser" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="form-control" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <button class="btn-primary w-full" onclick="doLogin()" style="border-radius:10px;margin-top:8px">Login</button>
+      <div style="text-align:center;margin-top:16px">
+        <button style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;font-family:'Inter',sans-serif" onclick="showStorefront()">← Back to Store</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ ADMIN PANEL ════════════════════ -->
+<div id="adminPanel" class="hidden admin-wrap">
+  <div class="admin-header">
+    <h1>STRYDE<span>.</span> <span style="font-size:16px;font-family:'Inter',sans-serif;font-weight:400;color:var(--text3);margin-left:8px">Admin</span></h1>
+    <div class="flex gap-1 items-center">
+      <button class="admin-sidebar-toggle" id="adminSidebarToggle" onclick="toggleAdminSidebar()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Menu
+      </button>
+      <button class="nav-btn" onclick="showStorefront()" style="font-size:12px;gap:6px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Store
+      </button>
+      <button class="nav-btn" onclick="adminLogout()" style="font-size:12px;color:#ef4444">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-item active" onclick="showAdminSection('overview',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="sidebar-item" onclick="showAdminSection('products',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Products
+      </div>
+      <div class="sidebar-item" onclick="showAdminSection('addProduct',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Add Product
+      </div>
+      <div class="sidebar-item" onclick="showAdminSection('orders',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Orders
+        <span class="sidebar-badge" id="pendingBadge" style="display:none">0</span>
+      </div>
+    </div>
+    <div class="admin-sidebar-overlay" id="adminSidebarOverlay" onclick="closeAdminSidebar()"></div>
+    <div class="admin-main">
+
+      <!-- OVERVIEW -->
+      <div class="admin-section active" id="sec-overview">
+        <div class="admin-section-title">Overview</div>
+        <div class="admin-cards">
+          <div class="admin-card"><div class="admin-card-label">Total Products</div><div class="admin-card-val" id="ovTotal">—</div></div>
+          <div class="admin-card"><div class="admin-card-label">In Stock</div><div class="admin-card-val" id="ovInStock">—</div></div>
+          <div class="admin-card"><div class="admin-card-label">Out of Stock</div><div class="admin-card-val" id="ovOut">—</div></div>
+          <div class="admin-card"><div class="admin-card-label">Total Orders</div><div class="admin-card-val" id="ovOrders">—</div></div>
+          <div class="admin-card"><div class="admin-card-label">Pending</div><div class="admin-card-val" id="ovPending" style="color:var(--red)">—</div></div>
+          <div class="admin-card"><div class="admin-card-label">Confirmed</div><div class="admin-card-val" id="ovConfirmed">—</div></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:16px">Recent Orders</div>
+          <div id="recentOrdersTable"></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS LIST -->
+      <div class="admin-section" id="sec-products">
+        <div class="admin-top-bar">
+          <div class="admin-section-title" style="margin-bottom:0">Products</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="search-bar-wrap" style="width:200px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" placeholder="Search…" id="adminProductSearch" oninput="renderAdminProducts()"/>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showAdminSection('addProduct',document.querySelector('.sidebar-item:nth-child(3)'))">+ Add Product</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap" style="margin-top:16px">
+          <table class="admin-table">
+            <thead><tr><th>Image</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminProductTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADD / EDIT PRODUCT -->
+      <div class="admin-section" id="sec-addProduct">
+        <div class="admin-section-title" id="productFormTitle">Add New Product</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
+          <input type="hidden" id="editingProductId"/>
+          <div class="item-form-grid">
+            <div class="form-group item-form-full">
+              <label>Product Image URL</label>
+              <input class="form-control" id="fImg" placeholder="https://images.unsplash.com/…" oninput="previewImg()"/>
+              <img class="img-preview" id="imgPreview" src="" style="display:none"/>
+            </div>
+            <div class="form-group"><label>Product Name *</label><input class="form-control" id="fName" placeholder="Air Max 270"/></div>
+            <div class="form-group"><label>Brand *</label><input class="form-control" id="fBrand" placeholder="Nike"/></div>
+            <div class="form-group"><label>Category *</label>
+              <select class="form-control form-select" id="fCategory">
+                <option>Sneakers</option><option>Running</option><option>Formal</option><option>Casual</option><option>Basketball</option><option>Boots</option><option>Limited Edition</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Price (EGP) *</label><input class="form-control" id="fPrice" type="number" placeholder="2500"/></div>
+            <div class="form-group"><label>Original Price (optional)</label><input class="form-control" id="fOrigPrice" type="number" placeholder="3000"/></div>
+            <div class="form-group"><label>Available Stock *</label><input class="form-control" id="fStock" type="number" placeholder="50"/></div>
+            <div class="form-group"><label>Color</label><input class="form-control" id="fColor" placeholder="Triple Black"/></div>
+            <div class="form-group"><label>Material</label><input class="form-control" id="fMaterial" placeholder="Mesh upper, Rubber sole"/></div>
+            <div class="form-group"><label>Sizes (comma separated)</label><input class="form-control" id="fSizes" placeholder="39, 40, 41, 42, 43, 44"/></div>
+            <div class="form-group item-form-full"><label>Description *</label><textarea class="form-control" id="fDesc" rows="3" placeholder="Describe the product…"></textarea></div>
+            <div class="form-group"><label>Tags / Labels</label>
+              <select class="form-control form-select" id="fBadge">
+                <option value="">None</option>
+                <option value="new">New Arrival</option>
+                <option value="sale">On Sale</option>
+                <option value="limited">Limited Edition</option>
+                <option value="bestseller">Best Seller</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Availability</label>
+              <select class="form-control form-select" id="fAvail">
+                <option value="in_stock">In Stock</option>
+                <option value="low_stock">Low Stock</option>
+                <option value="out_of_stock">Out of Stock</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn-primary" onclick="saveProduct()" id="saveProductBtn">Save Product</button>
+            <button class="btn-ghost" onclick="resetProductForm()" style="padding:14px 24px;border-radius:100px;font-size:14px">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="admin-section" id="sec-orders">
+        <div class="admin-section-title">Orders</div>
+        <div class="order-filter-tabs">
+          <button class="order-tab active" onclick="filterOrders('all',this)">All</button>
+          <button class="order-tab" onclick="filterOrders('pending',this)">Pending</button>
+          <button class="order-tab" onclick="filterOrders('confirmed',this)">Confirmed</button>
+          <button class="order-tab" onclick="filterOrders('shipping',this)">In Shipment</button>
+          <button class="order-tab" onclick="filterOrders('delivered',this)">Delivered</button>
+          <button class="order-tab" onclick="filterOrders('cancelled',this)">Cancelled</button>
+        </div>
+        <div id="ordersContainer"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PRODUCT MODAL -->
+<div class="modal-overlay hidden" id="editModal" onclick="closeEditModal(event)">
+  <div class="modal" style="max-width:680px">
+    <button class="modal-close" onclick="closeEditModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-body" style="padding-top:40px">
+      <div class="modal-brand">Edit Product</div>
+      <h2 class="modal-title" style="font-size:26px;margin-bottom:20px" id="editModalTitle">—</h2>
+      <input type="hidden" id="editModalId"/>
+      <div class="item-form-grid">
+        <div class="form-group item-form-full">
+          <label>Image URL</label>
+          <input class="form-control" id="efImg" placeholder="https://…" oninput="previewEditImg()"/>
+          <img class="img-preview" id="editImgPreview" src="" style="display:none;margin-top:8px"/>
+        </div>
+        <div class="form-group"><label>Name *</label><input class="form-control" id="efName"/></div>
+        <div class="form-group"><label>Brand *</label><input class="form-control" id="efBrand"/></div>
+        <div class="form-group"><label>Category</label>
+          <select class="form-control form-select" id="efCategory">
+            <option>Sneakers</option><option>Running</option><option>Formal</option><option>Casual</option><option>Basketball</option><option>Boots</option><option>Limited Edition</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Price (EGP) *</label><input class="form-control" id="efPrice" type="number"/></div>
+        <div class="form-group"><label>Original Price</label><input class="form-control" id="efOrigPrice" type="number"/></div>
+        <div class="form-group"><label>Stock *</label><input class="form-control" id="efStock" type="number"/></div>
+        <div class="form-group"><label>Color</label><input class="form-control" id="efColor"/></div>
+        <div class="form-group"><label>Material</label><input class="form-control" id="efMaterial"/></div>
+        <div class="form-group"><label>Sizes</label><input class="form-control" id="efSizes"/></div>
+        <div class="form-group item-form-full"><label>Description</label><textarea class="form-control" id="efDesc" rows="3"></textarea></div>
+        <div class="form-group"><label>Badge</label>
+          <select class="form-control form-select" id="efBadge">
+            <option value="">None</option>
+            <option value="new">New Arrival</option>
+            <option value="sale">On Sale</option>
+            <option value="limited">Limited Edition</option>
+            <option value="bestseller">Best Seller</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Availability</label>
+          <select class="form-control form-select" id="efAvail">
+            <option value="in_stock">In Stock</option>
+            <option value="low_stock">Low Stock</option>
+            <option value="out_of_stock">Out of Stock</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveEditProduct()" style="margin-top:8px">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FIREBASE + LOGIC ════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getDatabase, ref, set, get, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDj9okSMscQv1C8L6V4xeAENN8JGW4ZT04",
+  authDomain: "shoeshowcase.firebaseapp.com",
+  projectId: "shoeshowcase",
+  storageBucket: "shoeshowcase.firebasestorage.app",
+  messagingSenderId: "66825630823",
+  appId: "1:66825630823:web:c2396f5750192cbf0610c2",
+  databaseURL: "https://electronicshowcase-4e762-default-rtdb.europe-west1.firebasedatabase.app/"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ── STATE ──
+let products = {};
+let orders = {};
+let cart = JSON.parse(localStorage.getItem('stryde_cart') || '[]');
+let currentProduct = null;
+let currentQty = 1;
+let currentSize = null;
+let searchQuery = '';
+let activeFilter = 'All';
+let activeOrderFilter = 'all';
+let adminLoggedIn = false;
+
+// ── DEFAULT PRODUCTS (seed if empty) ──
+const defaultProducts = [
+  {name:"Air Max 270",brand:"Nike",category:"Sneakers",price:3200,origPrice:3800,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",desc:"Engineered for all-day wear, the Nike Air Max 270 delivers exceptional cushioning and a bold, futuristic silhouette. The massive heel Air unit provides unmatched comfort.",color:"Triple Black",material:"Mesh upper, Rubber outsole",sizes:"39,40,41,42,43,44,45",stock:24,badge:"sale",availability:"in_stock"},
+  {name:"Ultraboost 23",brand:"Adidas",category:"Running",price:4500,origPrice:5200,image:"https://images.unsplash.com/photo-1608231387042-66d1773d3028?w=600&q=80",desc:"Experience epic energy return with the Ultraboost 23. The Primeknit upper wraps around your foot and the Boost midsole delivers incredible responsiveness.",color:"Core Black",material:"Primeknit+, Boost foam",sizes:"39,40,41,42,43,44",stock:15,badge:"new",availability:"in_stock"},
+  {name:"Air Jordan 1 Retro High",brand:"Jordan",category:"Basketball",price:5800,origPrice:null,image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80",desc:"The Air Jordan 1 is where it all began. The iconic silhouette that started a revolution now returns in premium leather with classic colorblocking.",color:"Bred",material:"Full-grain leather",sizes:"40,41,42,43,44,45",stock:8,badge:"limited",availability:"low_stock"},
+  {name:"Fresh Foam 1080v13",brand:"New Balance",category:"Running",price:3800,origPrice:null,image:"https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80",desc:"Our most cushioned running shoe ever. The Fresh Foam 1080v13 features a plush midsole and ultra-smooth ride for long-distance comfort.",color:"Steel Blue",material:"Engineered mesh",sizes:"39,40,41,42,43,44,45",stock:30,badge:"",availability:"in_stock"},
+  {name:"Suede Classic XXI",brand:"Puma",category:"Casual",price:1800,origPrice:2200,image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&q=80",desc:"The Puma Suede Classic XXI is an icon of street style. Premium suede upper meets the legendary Formstrip in a timeless silhouette.",color:"Peacoat Navy",material:"Suede leather",sizes:"39,40,41,42,43,44",stock:45,badge:"sale",availability:"in_stock"},
+  {name:"Chuck 70 High Top",brand:"Converse",category:"Casual",price:1600,origPrice:null,image:"https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=600&q=80",desc:"The Chuck 70 is the next level of an icon. Premium canvas, a higher rubber foxing, and improved cushioning bring this classic into the modern era.",color:"Egret White",material:"Canvas upper",sizes:"38,39,40,41,42,43,44,45",stock:60,badge:"",availability:"in_stock"},
+  {name:"Old Skool",brand:"Vans",category:"Casual",price:1400,origPrice:null,image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80",desc:"The Old Skool is Vans first skate shoe and the first to feature the iconic Jazz Stripe. Sturdy canvas and suede upper with a waffle outsole.",color:"Black/White",material:"Canvas + Suede",sizes:"38,39,40,41,42,43,44",stock:55,badge:"bestseller",availability:"in_stock"},
+  {name:"Gel-Kayano 30",brand:"Asics",category:"Running",price:4200,origPrice:4800,image:"https://images.unsplash.com/photo-1556906781-9a412961a28c?w=600&q=80",desc:"Celebrating 30 years of legendary support, the Gel-Kayano 30 features enhanced stability and our signature GEL technology cushioning.",color:"Indigo Blue",material:"Engineered knit",sizes:"39,40,41,42,43,44,45",stock:20,badge:"new",availability:"in_stock"},
+  {name:"Classic Leather",brand:"Reebok",category:"Casual",price:1700,origPrice:2000,image:"https://images.unsplash.com/photo-1579338559194-a162d19bf842?w=600&q=80",desc:"A retro classic reimagined for today's streets. Clean leather upper with iconic Reebok branding and cushioned footbed.",color:"White/Green",material:"Full-grain leather",sizes:"39,40,41,42,43,44",stock:35,badge:"sale",availability:"in_stock"},
+  {name:"Curry 10",brand:"Under Armour",category:"Basketball",price:5200,origPrice:null,image:"https://images.unsplash.com/photo-1612528443702-f6741f70a049?w=600&q=80",desc:"Designed with Stephen Curry, the Curry 10 provides unmatched court feel, exceptional traction, and explosive energy return.",color:"Night Forest",material:"UA Flow cushioning",sizes:"40,41,42,43,44,45",stock:12,badge:"",availability:"in_stock"},
+  {name:"Air Force 1 Low",brand:"Nike",category:"Sneakers",price:2800,origPrice:null,image:"https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=600&q=80",desc:"The radiance lives on in the Nike Air Force 1 Low, the basketball original that puts a fresh spin on what you know best.",color:"White on White",material:"Leather",sizes:"39,40,41,42,43,44,45",stock:40,badge:"bestseller",availability:"in_stock"},
+  {name:"Superstar",brand:"Adidas",category:"Sneakers",price:2100,origPrice:null,image:"https://images.unsplash.com/photo-1588361035994-295e21daa761?w=600&q=80",desc:"Born in basketball courts, reborn in the streets. The Adidas Superstar's iconic shell toe and leather upper remain a timeless classic.",color:"Cloud White",material:"Leather upper",sizes:"38,39,40,41,42,43,44",stock:50,badge:"",availability:"in_stock"},
+  {name:"Gel-Nimbus 25",brand:"Asics",category:"Running",price:4800,origPrice:5400,image:"https://images.unsplash.com/photo-1562183241-840b8af0721e?w=600&q=80",desc:"A premium neutral road shoe with maximized comfort. The Gel-Nimbus 25 features an all-new FF BLAST+ ECO midsole for incredible softness.",color:"Electric Blue",material:"FF BLAST+ ECO",sizes:"39,40,41,42,43,44,45",stock:18,badge:"new",availability:"in_stock"},
+  {name:"Timberland Premium 6-Inch",brand:"Timberland",category:"Boots",price:6500,origPrice:null,image:"https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600&q=80",desc:"The original yellow boot. Premium waterproof nubuck leather, classic lug sole, and padded collar make this the definitive work and street boot.",color:"Wheat Nubuck",material:"Waterproof leather",sizes:"40,41,42,43,44,45",stock:22,badge:"",availability:"in_stock"},
+  {name:"Air Jordan 4 Retro",brand:"Jordan",category:"Basketball",price:7200,origPrice:null,image:"https://images.unsplash.com/photo-1619247202945-c6b7c8c15d2d?w=600&q=80",desc:"The Air Jordan 4 remains one of the most coveted sneakers in history. Visible Air unit, mesh panels, and Jumpman branding make it unmistakable.",color:"Military Black",material:"Tumbled leather, mesh",sizes:"40,41,42,43,44,45",stock:5,badge:"limited",availability:"low_stock"},
+  {name:"Ultraboost Light",brand:"Adidas",category:"Running",price:5100,origPrice:5800,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",desc:"40% lighter than the original Boost. The Ultraboost Light is our most responsive running shoe yet, built for faster days.",color:"Core White",material:"Light Boost foam",sizes:"39,40,41,42,43,44",stock:28,badge:"new",availability:"in_stock"},
+  {name:"React Infinity Run 4",brand:"Nike",category:"Running",price:4100,origPrice:4600,image:"https://images.unsplash.com/photo-1509478816617-7afe23ab1e82?w=600&q=80",desc:"Designed to help reduce running injuries. The React Infinity Run 4 features a wide, stable platform and Nike React foam cushioning.",color:"Platinum Tint",material:"Nike React foam",sizes:"39,40,41,42,43,44,45",stock:32,badge:"",availability:"in_stock"},
+  {name:"Drift Cat 8",brand:"Puma",category:"Casual",price:1950,origPrice:2400,image:"https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80",desc:"Inspired by motorsport, the Drift Cat 8 blends sleek design with street-ready comfort. Thin profile and low silhouette for a refined look.",color:"Puma Black",material:"Leather, synthetic",sizes:"39,40,41,42,43,44",stock:40,badge:"sale",availability:"in_stock"},
+  {name:"SK8-Hi",brand:"Vans",category:"Casual",price:1650,origPrice:null,image:"https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600&q=80",desc:"The Vans SK8-Hi is a high-top skateboarding shoe that has become a staple of street fashion. Iconic side stripe, padded collar, and waffle outsole.",color:"Black/White",material:"Canvas + Suede",sizes:"38,39,40,41,42,43,44",stock:48,badge:"",availability:"in_stock"},
+  {name:"990v6",brand:"New Balance",category:"Running",price:5500,origPrice:null,image:"https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=600&q=80",desc:"Made in USA. The 990v6 is the pinnacle of New Balance craftsmanship with premium pigskin suede and mesh, ENCAP midsole technology.",color:"Grey Matter",material:"Pigskin suede + mesh",sizes:"40,41,42,43,44,45",stock:10,badge:"limited",availability:"low_stock"},
+  {name:"Ozweego",brand:"Adidas",category:"Sneakers",price:2700,origPrice:3100,image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=600&q=80",desc:"Inspired by the late '90s, the Ozweego brings futuristic bubble cushioning and bold chunky design to the modern streetwear scene.",color:"Legacy Purple",material:"Mesh + synthetic",sizes:"39,40,41,42,43,44",stock:33,badge:"sale",availability:"in_stock"},
+  {name:"Samba OG",brand:"Adidas",category:"Casual",price:2200,origPrice:null,image:"https://images.unsplash.com/photo-1518002171953-a080ee817e1f?w=600&q=80",desc:"Born on frozen pitches in 1950, the Samba OG has transcended sport to become one of the most enduring casual icons in sneaker history.",color:"Core Black Gum",material:"Leather + suede",sizes:"38,39,40,41,42,43,44",stock:67,badge:"bestseller",availability:"in_stock"},
+  {name:"Air Max 90",brand:"Nike",category:"Sneakers",price:3500,origPrice:4000,image:"https://images.unsplash.com/photo-1604671801908-6f0c6a092c05?w=600&q=80",desc:"Its exaggerated waffle sole, bold color blocking, and MAX AIR unit make it stand out among the rest. A true icon of sneaker culture.",color:"Infrared",material:"Leather + mesh",sizes:"39,40,41,42,43,44,45",stock:19,badge:"sale",availability:"in_stock"},
+  {name:"Gel-Lyte III",brand:"Asics",category:"Casual",price:2600,origPrice:null,image:"https://images.unsplash.com/photo-1536782376847-5c9d14d97cc0?w=600&q=80",desc:"A heritage runner that has become a lifestyle staple. Split tongue construction, GEL technology, and premium materials.",color:"Birch/Cream",material:"Leather + mesh",sizes:"39,40,41,42,43,44",stock:25,badge:"",availability:"in_stock"},
+  {name:"Chelsea Boot",brand:"Timberland",category:"Boots",price:4800,origPrice:null,image:"https://images.unsplash.com/photo-1542327897-d73f4005b533?w=600&q=80",desc:"Sleek and sophisticated, the Timberland Chelsea Boot features premium leather, elastic side panels, and a pull-on tab for easy wear.",color:"Medium Brown",material:"Premium leather",sizes:"39,40,41,42,43,44,45",stock:15,badge:"new",availability:"in_stock"},
+  {name:"Classic Jogger",brand:"Puma",category:"Casual",price:1200,origPrice:1500,image:"https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=600&q=80",desc:"The Puma Classic Jogger blends retro running design with everyday comfort. A clean choice for low-key street style.",color:"White/Grey",material:"Synthetic mesh",sizes:"38,39,40,41,42,43,44",stock:70,badge:"sale",availability:"in_stock"},
+  {name:"Dunk Low",brand:"Nike",category:"Sneakers",price:3000,origPrice:null,image:"https://images.unsplash.com/photo-1597248881519-db089d3744a5?w=600&q=80",desc:"With b-ball roots and street-skating influence, the Nike Dunk Low is a genuine original. Padded collar, low-cut silhouette, Nike branding.",color:"University Blue",material:"Leather",sizes:"39,40,41,42,43,44,45",stock:14,badge:"",availability:"low_stock"},
+  {name:"Terrex Free Hiker 2.0",brand:"Adidas",category:"Boots",price:5800,origPrice:6500,image:"https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=600&q=80",desc:"The most advanced hiking boot in the Terrex line. BOOST midsole, Continental rubber outsole, and GORE-TEX lining for any weather.",color:"Stone/Pulse Amber",material:"GORE-TEX + mesh",sizes:"40,41,42,43,44,45",stock:9,badge:"sale",availability:"in_stock"},
+  {name:"Club C 85",brand:"Reebok",category:"Casual",price:1550,origPrice:1900,image:"https://images.unsplash.com/photo-1584735175315-9d5df23be7be?w=600&q=80",desc:"A timeless tennis heritage shoe. Clean leather upper, padded low-cut collar, and a classic 80s inspired design.",color:"White/Green/Gold",material:"Leather",sizes:"38,39,40,41,42,43,44",stock:55,badge:"sale",availability:"in_stock"},
+  {name:"UA HOVR Phantom 3",brand:"Under Armour",category:"Running",price:3900,origPrice:4500,image:"https://images.unsplash.com/photo-1509478816617-7afe23ab1e82?w=600&q=80",desc:"HOVR technology provides zero gravity feel and energy return. The Phantom 3 maps your run and guides your form.",color:"Black/Pitch Gray",material:"UA HOVR foam",sizes:"39,40,41,42,43,44,45",stock:22,badge:"new",availability:"in_stock"}
+];
+
+// ── HELPERS ──
+function toast(msg, type='info', dur=3000) {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  const icons = {success:'✓', error:'✕', info:'→'};
+  el.innerHTML = `<span>${icons[type]||'→'}</span> ${msg}`;
+  wrap.appendChild(el);
+  setTimeout(() => { el.classList.add('fade-out'); setTimeout(() => el.remove(), 300); }, dur);
+}
+
+function formatPrice(p) { return `${Number(p).toLocaleString()} EGP`; }
+
+function getBadgeHtml(badge, avail) {
+  let html = '';
+  if (avail === 'out_of_stock') html += `<span class="badge badge-out">Out of Stock</span>`;
+  else if (avail === 'low_stock') html += `<span class="badge badge-low">Low Stock</span>`;
+  if (badge === 'new') html += `<span class="badge badge-new">New</span>`;
+  else if (badge === 'sale') html += `<span class="badge badge-sale">Sale</span>`;
+  else if (badge === 'limited') html += `<span class="badge badge-new" style="background:#7c3aed">Limited</span>`;
+  else if (badge === 'bestseller') html += `<span class="badge badge-new" style="background:#d97706">⭐ Best</span>`;
+  return html;
+}
+
+function getStatusBadge(status) {
+  const map = {
+    pending: '<span class="status-badge status-pending">● Pending</span>',
+    confirmed: '<span class="status-badge status-confirmed">● Confirmed</span>',
+    shipping: '<span class="status-badge status-shipping">● In Shipment</span>',
+    delivered: '<span class="status-badge status-delivered">● Delivered</span>',
+    cancelled: '<span class="status-badge status-cancelled">● Cancelled</span>'
+  };
+  return map[status] || `<span class="status-badge">${status}</span>`;
+}
+
+// ── FIREBASE INIT ──
+async function initData() {
+  const snap = await get(ref(db, 'shoeshowcase/products'));
+  if (!snap.exists()) {
+    // Seed default products
+    const batch = {};
+    for (const p of defaultProducts) {
+      const key = 'p_' + Date.now() + Math.random().toString(36).slice(2,7);
+      batch[key] = { ...p, createdAt: Date.now() };
+    }
+    await set(ref(db, 'shoeshowcase/products'), batch);
+  }
+  listenProducts();
+  listenOrders();
+}
+
+function listenProducts() {
+  onValue(ref(db, 'shoeshowcase/products'), snap => {
+    products = snap.val() || {};
+    renderProducts();
+    updateCartBadge();
+    if (adminLoggedIn) { renderAdminProducts(); updateOverview(); }
+  });
+}
+
+function listenOrders() {
+  onValue(ref(db, 'shoeshowcase/orders'), snap => {
+    orders = snap.val() || {};
+    if (adminLoggedIn) { renderOrders(); updateOverview(); }
+    updatePendingBadge();
+  });
+}
+
+// ── STOREFRONT PAGES ──
+window.showStorefront = () => {
+  document.getElementById('storefront').classList.remove('hidden');
+  document.getElementById('adminLoginPage').classList.add('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+};
+
+window.showAdminLogin = () => {
+  if (adminLoggedIn) { showAdminPanel(); return; }
+  document.getElementById('storefront').classList.add('hidden');
+  document.getElementById('adminLoginPage').classList.remove('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('loginErr').style.display = 'none';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+};
+
+function showAdminPanel() {
+  document.getElementById('storefront').classList.add('hidden');
+  document.getElementById('adminLoginPage').classList.add('hidden');
+  document.getElementById('adminPanel').classList.remove('hidden');
+  updateOverview();
+  renderOrders();
+}
+
+window.doLogin = () => {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (u === 'admin' && p === 'stryde2025') {
+    adminLoggedIn = true;
+    document.getElementById('loginErr').style.display = 'none';
+    showAdminPanel();
+    toast('Welcome back, Admin!', 'success');
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+};
+
+window.adminLogout = () => {
+  adminLoggedIn = false;
+  showStorefront();
+  toast('Logged out', 'info');
+};
+
+// ── NAVIGATION ──
+window.scrollToShop = () => document.getElementById('shopSection').scrollIntoView({ behavior:'smooth' });
+window.openMobileMenu = () => document.getElementById('mobileMenu').classList.add('open');
+window.closeMobileMenu = () => document.getElementById('mobileMenu').classList.remove('open');
+window.filterByCategory = (cat) => { filterProducts(cat, null); scrollToShop(); };
+
+// ── PRODUCT RENDERING ──
+function getFilteredProducts() {
+  return Object.entries(products).filter(([id, p]) => {
+    const matchCat = activeFilter === 'All' || p.category === activeFilter ||
+      (activeFilter === 'New' && p.badge === 'new') ||
+      (activeFilter === 'Limited' && (p.badge === 'limited' || p.category === 'Limited Edition'));
+    const q = searchQuery.toLowerCase();
+    const matchSearch = !q || p.name?.toLowerCase().includes(q) || p.brand?.toLowerCase().includes(q) || p.category?.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const filtered = getFilteredProducts();
+
+  // Update stat
+  document.getElementById('statCount').textContent = Object.keys(products).length + '+';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <h3>No products found</h3><p>Try a different search or category</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(([id, p]) => {
+    const outOfStock = p.availability === 'out_of_stock';
+    const stockText = outOfStock ? '<span class="product-stock out">Out of stock</span>' :
+      p.availability === 'low_stock' ? `<span class="product-stock low">Only ${p.stock} left</span>` :
+      `<span class="product-stock">${p.stock} in stock</span>`;
+    return `<div class="product-card" onclick="openProduct('${id}')">
+      <div class="product-img-wrap">
+        <img class="product-img" src="${p.image||'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'"/>
+        <div class="product-badge-wrap">${getBadgeHtml(p.badge, p.availability)}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand||''}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-cat">${p.category}</div>
+        ${stockText}
+        <div class="product-footer">
+          <div>
+            <span class="product-price">${formatPrice(p.price)}</span>
+            ${p.origPrice ? `<span class="product-price-old">${formatPrice(p.origPrice)}</span>` : ''}
+          </div>
+          <button class="add-to-cart-btn" onclick="event.stopPropagation();quickAddToCart('${id}')" ${outOfStock?'disabled':''}>
+            ${outOfStock ? 'Out' : 'Add'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.filterProducts = (cat, btn) => {
+  activeFilter = cat;
+  searchQuery = '';
+  document.getElementById('navSearchInput').value = '';
+  document.getElementById('shopSearchInput').value = '';
+  if (document.getElementById('mobileSearchInput')) document.getElementById('mobileSearchInput').value = '';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else document.querySelector('.filter-btn')?.classList.add('active');
+  renderProducts();
+};
+
+window.handleSearch = (q) => {
+  searchQuery = q;
+  document.getElementById('navSearchInput').value = q;
+  document.getElementById('shopSearchInput').value = q;
+  renderProducts();
+  if (!document.getElementById('shopSection').getBoundingClientRect().top < window.innerHeight) scrollToShop();
+};
+
+// ── PRODUCT DETAIL MODAL ──
+window.openProduct = (id) => {
+  const p = products[id];
+  if (!p) return;
+  currentProduct = { id, ...p };
+  currentQty = 1;
+  currentSize = null;
+
+  document.getElementById('modalImg').src = p.image || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80';
+  document.getElementById('modalBrand').textContent = p.brand || '';
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalPrice').innerHTML = `${formatPrice(p.price)}${p.origPrice ? ` <span style="font-size:16px;color:var(--text3);text-decoration:line-through;font-weight:400">${formatPrice(p.origPrice)}</span>` : ''}`;
+  document.getElementById('modalDesc').textContent = p.desc || '';
+  document.getElementById('modalQty').textContent = 1;
+
+  // Meta
+  document.getElementById('modalMeta').innerHTML = [
+    p.color ? `<div class="modal-meta-item"><label>Color</label><span>${p.color}</span></div>` : '',
+    p.material ? `<div class="modal-meta-item"><label>Material</label><span>${p.material}</span></div>` : '',
+    `<div class="modal-meta-item"><label>Category</label><span>${p.category}</span></div>`,
+    `<div class="modal-meta-item"><label>Stock</label><span>${p.availability === 'out_of_stock' ? 'Out of Stock' : p.availability === 'low_stock' ? `Only ${p.stock} left` : `${p.stock} available`}</span></div>`,
+  ].join('');
+
+  // Sizes
+  const sizes = (p.sizes || '39,40,41,42,43,44').split(',').map(s => s.trim()).filter(Boolean);
+  document.getElementById('modalSizes').innerHTML = sizes.map(s =>
+    `<button class="size-btn" onclick="selectSize('${s}',this)">${s}</button>`
+  ).join('');
+
+  const outOfStock = p.availability === 'out_of_stock';
+  const btn = document.getElementById('modalAddBtn');
+  btn.disabled = outOfStock;
+  btn.textContent = outOfStock ? 'Out of Stock' : 'Add to Cart';
+
+  document.getElementById('productModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeProductModal = (e) => {
+  if (e && e.target !== document.getElementById('productModal')) return;
+  document.getElementById('productModal').classList.add('hidden');
+  document.body.style.overflow = '';
+};
+
+window.selectSize = (size, btn) => {
+  currentSize = size;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+};
+
+window.changeQty = (d) => {
+  currentQty = Math.max(1, Math.min(currentQty + d, currentProduct?.stock || 99));
+  document.getElementById('modalQty').textContent = currentQty;
+};
+
+window.addCurrentToCart = () => {
+  if (!currentProduct) return;
+  const sizes = (currentProduct.sizes || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (sizes.length > 0 && !currentSize) {
+    toast('Please select a size', 'error');
+    return;
+  }
+  addToCart(currentProduct.id, currentQty, currentSize);
+  closeProductModal();
+  openCart();
+};
+
+window.quickAddToCart = (id) => {
+  const p = products[id];
+  if (!p || p.availability === 'out_of_stock') return;
+  const sizes = (p.sizes || '').split(',').map(s => s.trim()).filter(Boolean);
+  const size = sizes[0] || null;
+  addToCart(id, 1, size);
+};
+
+// ── CART ──
+function addToCart(id, qty, size) {
+  const p = products[id];
+  if (!p) return;
+  const key = `${id}_${size}`;
+  const existing = cart.find(i => i.key === key);
+  if (existing) {
+    existing.qty = Math.min(existing.qty + qty, p.stock);
+  } else {
+    cart.push({ key, id, qty, size, name: p.name, price: p.price, image: p.image, brand: p.brand });
+  }
+  saveCart();
+  toast(`${p.name} added to cart`, 'success');
+  updateCartBadge();
+  renderCartItems();
+}
+
+function saveCart() { localStorage.setItem('stryde_cart', JSON.stringify(cart)); }
+function updateCartBadge() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = total;
+  badge.classList.toggle('hidden', total === 0);
+}
+
+function renderCartItems() {
+  const wrap = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    wrap.innerHTML = `<div class="cart-empty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>Your cart is empty</p></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  wrap.innerHTML = cart.map((item, idx) => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.image||''}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-size">${item.size ? 'Size: '+item.size : ''}</div>
+        <div class="cart-item-price">${formatPrice(item.price)}</div>
+        <div class="cart-item-qty">
+          <button class="ci-qty-btn" onclick="updateCartQty(${idx},-1)">−</button>
+          <span style="font-size:13px;font-weight:700">${item.qty}</span>
+          <button class="ci-qty-btn" onclick="updateCartQty(${idx},1)">+</button>
+          <button class="ci-remove" onclick="removeCartItem(${idx})">Remove</button>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('cartTotal').textContent = formatPrice(total);
+  footer.style.display = 'block';
+}
+
+window.openCart = () => {
+  renderCartItems();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+};
+window.closeCart = () => {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+};
+window.updateCartQty = (idx, d) => {
+  cart[idx].qty = Math.max(1, cart[idx].qty + d);
+  saveCart(); updateCartBadge(); renderCartItems();
+};
+window.removeCartItem = (idx) => {
+  cart.splice(idx, 1);
+  saveCart(); updateCartBadge(); renderCartItems();
+};
+
+// ── CHECKOUT ──
+window.showCheckout = () => {
+  if (cart.length === 0) { toast('Your cart is empty', 'error'); return; }
+  const summary = cart.map(i => `<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--text2)"><span>${i.name} ${i.size?'('+i.size+')':''} ×${i.qty}</span><span>${formatPrice(i.price*i.qty)}</span></div>`).join('');
+  document.getElementById('ckSummary').innerHTML = summary;
+  document.getElementById('ckTotal').textContent = formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  closeCart();
+  document.getElementById('checkoutModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+};
+window.closeCheckout = (e) => {
+  if (e && e.target !== document.getElementById('checkoutModal')) return;
+  document.getElementById('checkoutModal').classList.add('hidden');
+  document.body.style.overflow = '';
+};
+
+window.submitOrder = async () => {
+  const firstName = document.getElementById('ckFirstName').value.trim();
+  const lastName = document.getElementById('ckLastName').value.trim();
+  const phone = document.getElementById('ckPhone').value.trim();
+  const address = document.getElementById('ckAddress').value.trim();
+  const city = document.getElementById('ckCity').value.trim();
+  if (!firstName || !lastName || !phone || !address || !city) {
+    toast('Please fill all required fields', 'error'); return;
+  }
+  const btn = document.getElementById('placeOrderBtn');
+  btn.disabled = true; btn.textContent = 'Placing Order…';
+
+  const order = {
+    customer: { firstName, lastName, phone, email: document.getElementById('ckEmail').value.trim(), address, city, governorate: document.getElementById('ckGov').value.trim(), notes: document.getElementById('ckNotes').value.trim() },
+    items: cart.map(i => ({ id:i.id, name:i.name, size:i.size||null, qty:i.qty, price:i.price, image:i.image })),
+    total: cart.reduce((s,i)=>s+i.price*i.qty,0),
+    status: 'pending',
+    createdAt: Date.now()
+  };
+
+  try {
+    await push(ref(db, 'shoeshowcase/orders'), order);
+    cart = []; saveCart(); updateCartBadge(); renderCartItems();
+    document.getElementById('checkoutModal').classList.add('hidden');
+    document.body.style.overflow = '';
+    toast('Order placed! We\'ll call to confirm.', 'success', 5000);
+    // Reset form
+    ['ckFirstName','ckLastName','ckPhone','ckEmail','ckAddress','ckCity','ckGov','ckNotes'].forEach(id => document.getElementById(id).value = '');
+  } catch(e) {
+    toast('Error placing order. Please try again.', 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Confirm Order';
+};
+
+// ── ADMIN SECTION NAVIGATION ──
+window.showAdminSection = (name, el) => {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-'+name)?.classList.add('active');
+  if (el) el.classList.add('active');
+  if (name === 'products') renderAdminProducts();
+  if (name === 'orders') renderOrders();
+  if (name === 'addProduct') { document.getElementById('productFormTitle').textContent = 'Add New Product'; document.getElementById('editingProductId').value = ''; }
+  if (window.innerWidth < 900) closeAdminSidebar();
+};
+
+window.toggleAdminSidebar = () => {
+  const sb = document.getElementById('adminSidebar');
+  const ov = document.getElementById('adminSidebarOverlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('open');
+};
+window.closeAdminSidebar = () => {
+  document.getElementById('adminSidebar').classList.remove('open');
+  document.getElementById('adminSidebarOverlay').classList.remove('open');
+};
+
+// ── OVERVIEW ──
+function updateOverview() {
+  const total = Object.keys(products).length;
+  const inStock = Object.values(products).filter(p => p.availability !== 'out_of_stock').length;
+  const out = total - inStock;
+  const allOrders = Object.values(orders);
+  const pending = allOrders.filter(o => o.status === 'pending').length;
+  const confirmed = allOrders.filter(o => o.status === 'confirmed').length;
+
+  document.getElementById('ovTotal').textContent = total;
+  document.getElementById('ovInStock').textContent = inStock;
+  document.getElementById('ovOut').textContent = out;
+  document.getElementById('ovOrders').textContent = allOrders.length;
+  document.getElementById('ovPending').textContent = pending;
+  document.getElementById('ovConfirmed').textContent = confirmed;
+
+  // Recent orders table
+  const recent = Object.entries(orders).sort(([,a],[,b]) => b.createdAt - a.createdAt).slice(0, 5);
+  if (recent.length === 0) {
+    document.getElementById('recentOrdersTable').innerHTML = '<p style="color:var(--text3);font-size:13px">No orders yet.</p>';
+    return;
+  }
+  document.getElementById('recentOrdersTable').innerHTML = `
+    <table class="admin-table"><thead><tr><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>${recent.map(([id,o]) => `<tr>
+      <td style="color:var(--white);font-weight:600">${o.customer.firstName} ${o.customer.lastName}</td>
+      <td>${o.customer.phone}</td>
+      <td>${o.items?.length||0} items</td>
+      <td style="color:var(--red);font-weight:700">${formatPrice(o.total)}</td>
+      <td>${getStatusBadge(o.status)}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+function updatePendingBadge() {
+  const n = Object.values(orders).filter(o => o.status === 'pending').length;
+  const badge = document.getElementById('pendingBadge');
+  badge.textContent = n;
+  badge.style.display = n > 0 ? 'inline' : 'none';
+}
+
+// ── ADMIN PRODUCTS ──
+function renderAdminProducts() {
+  const query = document.getElementById('adminProductSearch')?.value?.toLowerCase() || '';
+  const tbody = document.getElementById('adminProductTbody');
+  const entries = Object.entries(products).filter(([,p]) => !query || p.name?.toLowerCase().includes(query) || p.brand?.toLowerCase().includes(query));
+
+  if (entries.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text3)">No products found</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = entries.map(([id, p]) => `
+    <tr>
+      <td><img src="${p.image||''}" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80'" alt="${p.name}"/></td>
+      <td style="color:var(--white);font-weight:600;max-width:180px">${p.name}</td>
+      <td>${p.brand||'—'}</td>
+      <td>${p.category||'—'}</td>
+      <td style="color:var(--red);font-weight:700">${formatPrice(p.price)}</td>
+      <td>${p.stock||0}</td>
+      <td>${getStatusBadge(p.availability==='out_of_stock'?'cancelled':p.availability==='low_stock'?'pending':'delivered')}</td>
+      <td>
+        <div class="tbl-actions">
+          <button class="tbl-btn" onclick="openEditModal('${id}')">Edit</button>
+          <button class="tbl-btn" onclick="toggleStockStatus('${id}')">Toggle Stock</button>
+          <button class="tbl-btn danger" onclick="deleteProduct('${id}','${p.name.replace(/'/g,'')}')">Delete</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+// ── ADD PRODUCT ──
+window.previewImg = () => {
+  const url = document.getElementById('fImg').value.trim();
+  const preview = document.getElementById('imgPreview');
+  if (url) { preview.src = url; preview.style.display = 'block'; }
+  else preview.style.display = 'none';
+};
+
+window.resetProductForm = () => {
+  ['fImg','fName','fBrand','fPrice','fOrigPrice','fStock','fColor','fMaterial','fSizes','fDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fCategory').value = 'Sneakers';
+  document.getElementById('fBadge').value = '';
+  document.getElementById('fAvail').value = 'in_stock';
+  document.getElementById('imgPreview').style.display = 'none';
+  document.getElementById('editingProductId').value = '';
+  document.getElementById('productFormTitle').textContent = 'Add New Product';
+  document.getElementById('saveProductBtn').textContent = 'Save Product';
+};
+
+window.saveProduct = async () => {
+  const name = document.getElementById('fName').value.trim();
+  const brand = document.getElementById('fBrand').value.trim();
+  const price = parseFloat(document.getElementById('fPrice').value);
+  const stock = parseInt(document.getElementById('fStock').value);
+  const desc = document.getElementById('fDesc').value.trim();
+
+  if (!name || !brand || !price || !desc) { toast('Please fill all required fields', 'error'); return; }
+
+  const data = {
+    name, brand, price,
+    origPrice: parseFloat(document.getElementById('fOrigPrice').value) || null,
+    category: document.getElementById('fCategory').value,
+    stock: stock || 0,
+    color: document.getElementById('fColor').value.trim(),
+    material: document.getElementById('fMaterial').value.trim(),
+    sizes: document.getElementById('fSizes').value || '39,40,41,42,43,44',
+    desc,
+    image: document.getElementById('fImg').value.trim() || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80',
+    badge: document.getElementById('fBadge').value,
+    availability: document.getElementById('fAvail').value,
+    createdAt: Date.now()
+  };
+
+  const editId = document.getElementById('editingProductId').value;
+  try {
+    if (editId) {
+      await update(ref(db, `shoeshowcase/products/${editId}`), data);
+      toast('Product updated!', 'success');
+    } else {
+      const key = 'p_' + Date.now() + Math.random().toString(36).slice(2,7);
+      await set(ref(db, `shoeshowcase/products/${key}`), data);
+      toast('Product added!', 'success');
+    }
+    resetProductForm();
+    showAdminSection('products', document.querySelector('.sidebar-item:nth-child(2)'));
+  } catch(e) { toast('Error saving product', 'error'); }
+};
+
+// ── EDIT MODAL ──
+window.openEditModal = (id) => {
+  const p = products[id];
+  if (!p) return;
+  document.getElementById('editModalId').value = id;
+  document.getElementById('editModalTitle').textContent = p.name;
+  document.getElementById('efImg').value = p.image || '';
+  document.getElementById('efName').value = p.name || '';
+  document.getElementById('efBrand').value = p.brand || '';
+  document.getElementById('efCategory').value = p.category || 'Sneakers';
+  document.getElementById('efPrice').value = p.price || '';
+  document.getElementById('efOrigPrice').value = p.origPrice || '';
+  document.getElementById('efStock').value = p.stock || '';
+  document.getElementById('efColor').value = p.color || '';
+  document.getElementById('efMaterial').value = p.material || '';
+  document.getElementById('efSizes').value = p.sizes || '39,40,41,42,43,44';
+  document.getElementById('efDesc').value = p.desc || '';
+  document.getElementById('efBadge').value = p.badge || '';
+  document.getElementById('efAvail').value = p.availability || 'in_stock';
+  previewEditImg();
+  document.getElementById('editModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+};
+
+window.previewEditImg = () => {
+  const url = document.getElementById('efImg').value.trim();
+  const preview = document.getElementById('editImgPreview');
+  if (url) { preview.src = url; preview.style.display = 'block'; }
+  else preview.style.display = 'none';
+};
+
+window.closeEditModal = (e) => {
+  if (e && e.target !== document.getElementById('editModal')) return;
+  document.getElementById('editModal').classList.add('hidden');
+  document.body.style.overflow = '';
+};
+
+window.saveEditProduct = async () => {
+  const id = document.getElementById('editModalId').value;
+  const data = {
+    name: document.getElementById('efName').value.trim(),
+    brand: document.getElementById('efBrand').value.trim(),
+    category: document.getElementById('efCategory').value,
+    price: parseFloat(document.getElementById('efPrice').value),
+    origPrice: parseFloat(document.getElementById('efOrigPrice').value) || null,
+    stock: parseInt(document.getElementById('efStock').value) || 0,
+    color: document.getElementById('efColor').value.trim(),
+    material: document.getElementById('efMaterial').value.trim(),
+    sizes: document.getElementById('efSizes').value,
+    desc: document.getElementById('efDesc').value.trim(),
+    image: document.getElementById('efImg').value.trim(),
+    badge: document.getElementById('efBadge').value,
+    availability: document.getElementById('efAvail').value,
+  };
+  if (!data.name || !data.price) { toast('Name and price required', 'error'); return; }
+  try {
+    await update(ref(db, `shoeshowcase/products/${id}`), data);
+    toast('Product updated!', 'success');
+    closeEditModal();
+  } catch(e) { toast('Error updating', 'error'); }
+};
+
+window.deleteProduct = async (id, name) => {
+  if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+  try {
+    await remove(ref(db, `shoeshowcase/products/${id}`));
+    toast('Product deleted', 'info');
+  } catch(e) { toast('Error deleting product', 'error'); }
+};
+
+window.toggleStockStatus = async (id) => {
+  const p = products[id];
+  if (!p) return;
+  const next = p.availability === 'out_of_stock' ? 'in_stock' : 'out_of_stock';
+  await update(ref(db, `shoeshowcase/products/${id}`), { availability: next });
+  toast(`Stock status updated`, 'info');
+};
+
+// ── ORDERS ──
+function renderOrders() {
+  const container = document.getElementById('ordersContainer');
+  const all = Object.entries(orders).sort(([,a],[,b]) => b.createdAt - a.createdAt);
+  const filtered = activeOrderFilter === 'all' ? all : all.filter(([,o]) => o.status === activeOrderFilter);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>No orders here</h3><p>Orders will appear once customers place them</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>City</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${filtered.map(([id, o]) => {
+        const date = new Date(o.createdAt).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+        const itemsList = (o.items||[]).map(i => `${i.name}${i.size?' ('+i.size+')':''} ×${i.qty}`).join(', ');
+        return `<tr>
+          <td style="font-size:11px;color:var(--text3)">${date}</td>
+          <td style="font-weight:700;color:var(--white)">${o.customer.firstName} ${o.customer.lastName}</td>
+          <td><a href="tel:${o.customer.phone}" style="color:var(--red);text-decoration:none">${o.customer.phone}</a></td>
+          <td>${o.customer.city||'—'}</td>
+          <td style="max-width:200px;font-size:12px;color:var(--text3)">${itemsList}</td>
+          <td style="color:var(--red);font-weight:800">${formatPrice(o.total)}</td>
+          <td>${getStatusBadge(o.status)}</td>
+          <td>
+            <div class="tbl-actions">
+              <select class="form-control" style="padding:5px 8px;font-size:11px;width:130px;background:var(--bg3)" onchange="updateOrderStatus('${id}',this.value)">
+                <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+                <option value="confirmed" ${o.status==='confirmed'?'selected':''}>Confirmed</option>
+                <option value="shipping" ${o.status==='shipping'?'selected':''}>In Shipment</option>
+                <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+                <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option>
+              </select>
+              <button class="tbl-btn" onclick="toggleOrderDetails('${id}')">Details</button>
+              <button class="tbl-btn danger" onclick="deleteOrder('${id}')">Del</button>
+            </div>
+            <div class="order-detail-box hidden" id="order_${id}">
+              <strong>Address:</strong> ${o.customer.address||'—'}, ${o.customer.city||''} ${o.customer.governorate||''}<br/>
+              <strong>Email:</strong> ${o.customer.email||'—'}<br/>
+              ${o.customer.notes ? `<strong>Notes:</strong> ${o.customer.notes}<br/>` : ''}
+              <strong>Items:</strong><br/>
+              ${(o.items||[]).map(i=>`&nbsp;• ${i.name}${i.size?' ('+i.size+')':''} ×${i.qty} — ${formatPrice(i.price*i.qty)}`).join('<br/>')}
+            </div>
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+window.toggleOrderDetails = (id) => {
+  const el = document.getElementById('order_'+id);
+  if (el) el.classList.toggle('hidden');
+};
+
+window.filterOrders = (status, btn) => {
+  activeOrderFilter = status;
+  document.querySelectorAll('.order-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderOrders();
+};
+
+window.updateOrderStatus = async (id, status) => {
+  try {
+    await update(ref(db, `shoeshowcase/orders/${id}`), { status });
+    toast('Order status updated', 'success');
+  } catch(e) { toast('Error updating status', 'error'); }
+};
+
+window.deleteOrder = async (id) => {
+  if (!confirm('Delete this order?')) return;
+  try {
+    await remove(ref(db, `shoeshowcase/orders/${id}`));
+    toast('Order deleted', 'info');
+  } catch(e) { toast('Error deleting order', 'error'); }
+};
+
+window.renderAdminProducts = renderAdminProducts;
+
+// ── INIT ──
+initData();
+updateCartBadge();
+</script>
+</body>
+</html>
